@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -200,7 +200,7 @@
                 <!-- Panel 1: Google Apps Script -->
                 <div id="sync-panel-gas" class="space-y-4">
                     <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
-                        <strong>เชื่อมต่อได้ทันที:</strong> วาง Web App URL ของ Google Apps Script ที่คุณ Deploy ไว้ด้านล่าง ระบบรองรับรูปแบบ JSON ทั้ง <code>{ plans, date }</code>, <code>{ plans, navDate }</code>, <code>{ data, asOf }</code> และแบบคู่ชื่อแผนตรงๆ <code>{ "แผนหุ้นต่างประเทศ": 37.1824 }</code> โดยบันทึกไว้ในเครื่องอัตโนมัติ
+                        <strong>เชื่อมต่อได้ทันที (อัปเกรดใหม่ ดึงทั้ง NAV กบข. + S&P 500 + VT + USD/THB):</strong> วาง Web App URL ของ Google Apps Script ที่คุณ Deploy ไว้ด้านล่าง หากใช้เวอร์ชันเก่า ให้คัดลอกโค้ด <code>Code.gs</code> ด้านล่างไปวางทับแล้วกด <strong>Deploy → Manage deployments → Edit → New version</strong> เพื่อใช้ URL เดิมได้ทันทีครับ
                     </div>
 
                     <div class="space-y-3">
@@ -234,7 +234,7 @@
                         <summary class="px-4 py-3 bg-slate-50 dark:bg-slate-900/90 cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none">
                             <span class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                 <i data-lucide="code-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-                                โค้ด Google Apps Script (Code.gs) รองรับครบ 11 แผน กบข. (คลิกเพื่อเปิดดู/คัดลอก)
+                                โค้ด Google Apps Script (Code.gs) ดึง NAV กบข. 11 แผน + S&P 500 + VT + USD/THB
                             </span>
                             <button type="button" onclick="event.preventDefault(); copyGasCode()"
                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
@@ -338,7 +338,7 @@
                     <button type="button" id="btn-sync-nav" onclick="syncNavAuto()"
                         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/25 transition">
                         <i data-lucide="refresh-cw" id="sync-btn-icon" class="w-3.5 h-3.5"></i>
-                        <span id="sync-btn-text">ซิงก์ NAV อัตโนมัติ</span>
+                        <span id="sync-btn-text">ซิงก์ NAV & ดัชนีอัตโนมัติ</span>
                     </button>
 
                     <button type="button" onclick="openSyncModal('gas')" title="ตั้งค่า Sync"
@@ -519,26 +519,26 @@
                             <input type="number" id="new-plan-units" step="0.0001" placeholder="0.0000"
                                 class="w-full font-num rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">ต้นทุน (บาท)</label>
-                            <input type="number" id="new-plan-cost-amount" step="0.01" placeholder="0"
-                                class="w-full font-num rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+                <!-- One-Box Total Principal Helper Bar (My GPF) -->
+                <div class="px-4 sm:px-6 py-3.5 bg-cyan-50/70 dark:bg-cyan-500/[0.07] border-b border-slate-200/80 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <div class="p-1.5 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5 sm:mt-0">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">NAV ล่าสุด (บาท)</label>
-                            <input type="number" id="new-plan-nav" step="0.0001" placeholder="10.0000"
-                                class="w-full font-num rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">สัดส่วนเป้าหมาย (%)</label>
-                            <input type="number" id="new-plan-target" step="1" min="0" max="100" value="0"
-                                class="w-full font-num rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+                        <div class="text-xs">
+                            <span class="font-bold text-slate-800 dark:text-white">กรอกเงินต้นรวมจาก My GPF (ช่องเดียว)</span>
+                            <span class="text-slate-500 dark:text-slate-400 block sm:inline sm:ml-1.5">ปันส่วนเข้าแต่ละแผนอัตโนมัติตามสัดส่วนเป้าหมาย (%) หรือมูลค่าปัจจุบัน</span>
                         </div>
                     </div>
-                    <div class="flex justify-end">
-                        <button type="button" onclick="addPortfolioPlan()"
-                            class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition">
-                            เพิ่มแผนเข้าพอร์ต
+                    <div class="flex items-center gap-2 w-full md:w-auto">
+                        <div class="relative flex-1 md:w-44">
+                            <input type="number" id="mygpf-total-cost-input" step="0.01" placeholder="เช่น 77476.10"
+                                class="w-full font-num rounded-xl bg-white dark:bg-slate-900/90 border border-cyan-300/80 dark:border-cyan-500/35 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none">
+                            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">฿</span>
+                        </div>
+                        <button type="button" onclick="distributeTotalPrincipal()"
+                            class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-sm shrink-0 transition whitespace-nowrap">
+                            กระจายเข้าแต่ละแผนตามสัดส่วน
                         </button>
                     </div>
                 </div>
@@ -634,13 +634,69 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 wealth-card rounded-2xl p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-0.5">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">เปรียบเทียบต้นทุนรวม vs มูลค่าพอร์ต & ประวัติ Snapshot</h3>
+                <div class="lg:col-span-7 wealth-card rounded-2xl p-4 sm:p-6 space-y-3.5">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">เปรียบเทียบพอร์ต กบข. กับดัชนีตลาดโลก & ประวัติ Snapshot</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">เทียบฟอร์มกับ S&P 500 (^GSPC) และหุ้นโลก (VT) พร้อมโหมดรวมค่าเงิน USD/THB</p>
+                        </div>
                         <span id="snapshot-count-badge" class="font-num text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">0 รายการ</span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">แสดงความคืบหน้าของมูลค่าพอร์ตเทียบกับเงินต้นทุน (บาท) ในแต่ละช่วงเวลา</p>
-                    <div class="h-64">
+
+                    <!-- Benchmark Summary Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10">
+                            <span class="text-slate-500 dark:text-slate-400 block">S&P 500 (^GSPC)</span>
+                            <span id="bm-sp500-price" class="font-num font-bold text-amber-600 dark:text-amber-400 text-xs">6,050.25</span>
+                            <span id="bm-sp500-chg" class="font-num text-[10px] text-emerald-600 dark:text-emerald-400 block">+0.25%</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10">
+                            <span class="text-slate-500 dark:text-slate-400 block">หุ้นโลก (VT)</span>
+                            <span id="bm-vt-price" class="font-num font-bold text-violet-600 dark:text-violet-400 text-xs">124.80</span>
+                            <span id="bm-vt-chg" class="font-num text-[10px] text-emerald-600 dark:text-emerald-400 block">+0.40%</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10">
+                            <span class="text-slate-500 dark:text-slate-400 block">อัตราแลกเปลี่ยน</span>
+                            <span id="bm-usdthb-price" class="font-num font-bold text-cyan-700 dark:text-cyan-400 text-xs">34.45 ฿/$</span>
+                            <span id="bm-status-tag" class="text-[10px] text-amber-600 dark:text-amber-400 block truncate">ค่าตั้งต้น (รอซิงก์)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25">
+                            <span class="text-emerald-800 dark:text-emerald-300 font-semibold block">Alpha เทียบตลาด</span>
+                            <span id="bm-alpha-sp" class="font-num font-bold text-[11px] text-slate-800 dark:text-white block">vs S&P: -</span>
+                            <span id="bm-alpha-vt" class="font-num font-bold text-[11px] text-slate-700 dark:text-slate-200 block">vs VT: -</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart Mode & Currency Toggle Controls -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="btn-cmode-pct" onclick="setChartViewMode('pct')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white shadow-sm transition">
+                                % ผลตอบแทนสะสม
+                            </button>
+                            <button type="button" id="btn-cmode-sim" onclick="setChartViewMode('sim')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 transition">
+                                มูลค่าจำลอง (฿)
+                            </button>
+                            <button type="button" id="btn-cmode-value" onclick="setChartViewMode('value')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 transition">
+                                มูลค่าพอร์ต vs ต้นทุนรวม (฿)
+                            </button>
+                        </div>
+
+                        <div id="currency-toggle-wrap" class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/10 self-start sm:self-auto">
+                            <button type="button" id="btn-curr-usd" onclick="setChartCurrency('usd')"
+                                class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-white dark:bg-cyan-600 text-slate-900 dark:text-white shadow-sm transition">
+                                USD (ดอลลาร์ตรง)
+                            </button>
+                            <button type="button" id="btn-curr-thb" onclick="setChartCurrency('thb')"
+                                class="px-2.5 py-1 rounded-md text-[10px] font-medium text-slate-500 dark:text-slate-400 transition">
+                                THB (รวมค่าเงิน)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-64 sm:h-72 w-full relative">
                         <canvas id="chart-gpf-history"></canvas>
                     </div>
                 </div>
@@ -648,22 +704,25 @@
 
             <!-- Snapshot History Table -->
             <div class="wealth-card rounded-2xl overflow-hidden">
-                <div class="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+                <div class="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <i data-lucide="history" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-                        ประวัติการบันทึก Snapshot พอร์ต กบข.
+                        ประวัติการบันทึก Snapshot พอร์ต กบข. & ดัชนีอ้างอิง
                     </h3>
-                    <span class="text-[11px] text-slate-500 dark:text-slate-400">บันทึกอัตโนมัติในเบราว์เซอร์</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">แก้ไขค่า S&P 500 / VT / USD-THB ในตารางได้หากใช้งานแบบออฟไลน์</span>
                 </div>
-                <div class="overflow-x-auto max-h-64">
-                    <table class="w-full text-left border-collapse min-w-[540px]">
+                <div class="overflow-x-auto max-h-72">
+                    <table class="w-full text-left border-collapse min-w-[780px]">
                         <thead class="sticky top-0 bg-slate-50 dark:bg-slate-950 text-[11px] font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-white/10">
                             <tr>
                                 <th class="py-3 px-4">วันที่บันทึก</th>
-                                <th class="py-3 px-4 text-right">ต้นทุนรวม (฿)</th>
-                                <th class="py-3 px-4 text-right">มูลค่าพอร์ต (฿)</th>
-                                <th class="py-3 px-4 text-right">กำไร/ขาดทุน</th>
-                                <th class="py-3 px-4 text-center">ลบ</th>
+                                <th class="py-3 px-3 text-right">ต้นทุนรวม (฿)</th>
+                                <th class="py-3 px-3 text-right">มูลค่าพอร์ต (฿)</th>
+                                <th class="py-3 px-3 text-right">กำไร/ขาดทุน</th>
+                                <th class="py-3 px-3 text-right text-amber-600 dark:text-amber-400">S&P 500</th>
+                                <th class="py-3 px-3 text-right text-violet-600 dark:text-violet-400">VT (หุ้นโลก)</th>
+                                <th class="py-3 px-3 text-right text-cyan-600 dark:text-cyan-400">USD/THB</th>
+                                <th class="py-3 px-3 text-center">ลบ</th>
                             </tr>
                         </thead>
                         <tbody id="gpf-snapshot-tbody" class="divide-y divide-slate-100 dark:divide-white/5 text-xs"></tbody>
@@ -1360,6 +1419,7 @@
   var plans = {};
   var navDate = '';
 
+  // 1) Fetch GPF NAV
   for (var u = 0; u < urls.length; u++) {
     try {
       var res = UrlFetchApp.fetch(urls[u], { muteHttpExceptions: true, followRedirects: true });
@@ -1398,12 +1458,54 @@
     } catch (err) {}
   }
 
+  // 2) Fetch Yahoo Finance v8 Chart API (S&P 500, VT, USD/THB)
+  function fetchYahoo(symbol) {
+    try {
+      var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?range=2y&interval=1d';
+      var res = UrlFetchApp.fetch(yUrl, {
+        muteHttpExceptions: true,
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      if (res.getResponseCode() !== 200) return null;
+      var json = JSON.parse(res.getContentText('UTF-8'));
+      var result = json && json.chart && json.chart.result && json.chart.result[0];
+      if (!result) return null;
+      var meta = result.meta || {};
+      var ts = result.timestamp || [];
+      var closes = (result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close) || [];
+      var history = {};
+      var lastDate = '';
+      for (var i = 0; i < ts.length; i++) {
+        if (closes[i] !== null && closes[i] !== undefined) {
+          var dStr = Utilities.formatDate(new Date(ts[i] * 1000), 'GMT+7', 'yyyy-MM-dd');
+          history[dStr] = Number(closes[i].toFixed(4));
+          lastDate = dStr;
+        }
+      }
+      var price = Number((meta.regularMarketPrice || history[lastDate] || 0).toFixed(4));
+      var prevClose = Number((meta.chartPreviousClose || meta.previousClose || price).toFixed(4));
+      var changePct = prevClose > 0 ? Number((((price - prevClose) / prevClose) * 100).toFixed(2)) : 0;
+      return { price: price, prevClose: prevClose, changePct: changePct, date: lastDate, history: history };
+    } catch (err) {
+      return null;
+    }
+  }
+
+  var benchmarks = {
+    sp500: fetchYahoo('^GSPC'),
+    vt: fetchYahoo('VT'),
+    usdthb: fetchYahoo('USDTHB=X')
+  };
+
   var output = {
+    ok: true,
     status: Object.keys(plans).length > 0 ? 'ok' : 'empty',
-    source: 'Google Apps Script (gpf.or.th)',
+    source: 'Google Apps Script (GPF + Yahoo Finance)',
+    navDate: navDate || Utilities.formatDate(new Date(), 'GMT+7', 'dd/MM/yyyy'),
     date: navDate || Utilities.formatDate(new Date(), 'GMT+7', 'dd/MM/yyyy'),
     updatedAt: new Date().toISOString(),
-    plans: plans
+    plans: plans,
+    benchmarks: benchmarks
   };
 
   return ContentService
@@ -1416,9 +1518,13 @@
         // =========================================================================
         function createDefaultState() {
             return {
-                theme: 'light',
+                theme: 'dark',
                 activeTab: 'gpf',
                 refFilter: 'ALL',
+                chartView: {
+                    mode: 'pct',      // 'pct' | 'sim' | 'value'
+                    currency: 'usd'   // 'usd' | 'thb'
+                },
                 sync: {
                     gasUrl: '',
                     autoSyncOnLoad: false,
@@ -1426,12 +1532,26 @@
                     lastNavDate: null,
                     lastSource: null
                 },
+                benchmarks: {
+                    sp500: {
+                        price: 6050.25, prevClose: 6035.10, changePct: 0.25, date: '2026-12-08', isPlaceholder: true,
+                        history: { '2026-12-05': 6025.00, '2026-12-08': 6050.25 }
+                    },
+                    vt: {
+                        price: 124.80, prevClose: 124.30, changePct: 0.40, date: '2026-12-08', isPlaceholder: true,
+                        history: { '2026-12-05': 124.10, '2026-12-08': 124.80 }
+                    },
+                    usdthb: {
+                        price: 34.45, prevClose: 34.50, changePct: -0.14, date: '2026-12-08', isPlaceholder: true,
+                        history: { '2026-12-05': 34.52, '2026-12-08': 34.45 }
+                    }
+                },
                 portfolio: [
                     {
                         id: 'p_global_eq',
                         name: 'แผนหุ้นต่างประเทศ',
                         units: 2292.3289,
-                        costAmount: 0,
+                        costAmount: 61980.88,
                         nav: 37.1824,
                         targetPct: 80
                     },
@@ -1439,12 +1559,15 @@
                         id: 'p_global_fi',
                         name: 'แผนตราสารหนี้โลก',
                         units: 352.3207,
-                        costAmount: 0,
+                        costAmount: 15495.22,
                         nav: 27.9150,
                         targetPct: 20
                     }
                 ],
-                snapshots: [],
+                snapshots: [
+                    { id: 'sn_init_1', date: '2026-12-05', totalCost: 77476.11, totalValue: 95069.32, sp500: 6025.00, vt: 124.10, usdthb: 34.52 },
+                    { id: 'sn_init_2', date: '2026-12-08', totalCost: 77476.10, totalValue: 94744.33, sp500: 6050.25, vt: 124.80, usdthb: 34.45 }
+                ],
                 salary: {
                     category: 'วิชาการ',
                     positionId: 'acad_prof',
@@ -1623,12 +1746,18 @@
                 state = {
                     ...def,
                     ...parsed,
+                    chartView: { ...def.chartView, ...(parsed.chartView || {}) },
                     sync: { ...def.sync, ...(parsed.sync || {}) },
+                    benchmarks: {
+                        sp500: { ...def.benchmarks.sp500, ...((parsed.benchmarks && parsed.benchmarks.sp500) || {}) },
+                        vt: { ...def.benchmarks.vt, ...((parsed.benchmarks && parsed.benchmarks.vt) || {}) },
+                        usdthb: { ...def.benchmarks.usdthb, ...((parsed.benchmarks && parsed.benchmarks.usdthb) || {}) }
+                    },
                     salary: { ...def.salary, ...(parsed.salary || {}) },
                     retire: { ...def.retire, ...(parsed.retire || {}) }
                 };
                 state.portfolio = migratePortfolioItems(parsed.portfolio);
-                if (!Array.isArray(state.snapshots)) state.snapshots = [];
+                if (!Array.isArray(state.snapshots)) state.snapshots = def.snapshots;
                 if (!Array.isArray(state.salary.milestones)) state.salary.milestones = def.salary.milestones;
                 saveState();
             } catch (e) {
@@ -1703,7 +1832,13 @@
                     state = {
                         ...def,
                         ...parsed,
+                        chartView: { ...def.chartView, ...(parsed.chartView || {}) },
                         sync: { ...def.sync, ...(parsed.sync || {}) },
+                        benchmarks: {
+                            sp500: { ...def.benchmarks.sp500, ...((parsed.benchmarks && parsed.benchmarks.sp500) || {}) },
+                            vt: { ...def.benchmarks.vt, ...((parsed.benchmarks && parsed.benchmarks.vt) || {}) },
+                            usdthb: { ...def.benchmarks.usdthb, ...((parsed.benchmarks && parsed.benchmarks.usdthb) || {}) }
+                        },
                         salary: { ...def.salary, ...(parsed.salary || {}) },
                         retire: { ...def.retire, ...(parsed.retire || {}) }
                     };
@@ -1910,6 +2045,105 @@
             return updatedCount;
         }
 
+        function findClosestHistoryPrice(historyObj, targetDateStr, fallbackPrice) {
+            if (!historyObj || typeof historyObj !== 'object') return fallbackPrice || null;
+            if (historyObj[targetDateStr] !== undefined) return historyObj[targetDateStr];
+            const keys = Object.keys(historyObj).sort();
+            if (!keys.length) return fallbackPrice || null;
+            // Find closest date <= targetDateStr
+            let matched = null;
+            for (let i = keys.length - 1; i >= 0; i--) {
+                if (keys[i] <= targetDateStr) {
+                    matched = historyObj[keys[i]];
+                    break;
+                }
+            }
+            return matched !== null ? matched : (historyObj[keys[0]] || fallbackPrice || null);
+        }
+
+        function applyBenchmarksPayload(bmData, sourceLabel) {
+            if (!bmData || typeof bmData !== 'object') return false;
+            let updatedAny = false;
+            ['sp500', 'vt', 'usdthb'].forEach(key => {
+                const incoming = bmData[key];
+                if (incoming && Number(incoming.price) > 0) {
+                    state.benchmarks[key] = {
+                        price: Number(incoming.price),
+                        prevClose: Number(incoming.prevClose || incoming.price),
+                        changePct: Number(incoming.changePct || 0),
+                        date: incoming.date || new Date().toISOString().slice(0, 10),
+                        isPlaceholder: false,
+                        history: { ...(state.benchmarks[key]?.history || {}), ...(incoming.history || {}) }
+                    };
+                    updatedAny = true;
+                }
+            });
+
+            if (updatedAny) {
+                // Backfill snapshot benchmark prices automatically
+                state.snapshots.forEach(sn => {
+                    const sp = findClosestHistoryPrice(state.benchmarks.sp500.history, sn.date, state.benchmarks.sp500.price);
+                    const vt = findClosestHistoryPrice(state.benchmarks.vt.history, sn.date, state.benchmarks.vt.price);
+                    const fx = findClosestHistoryPrice(state.benchmarks.usdthb.history, sn.date, state.benchmarks.usdthb.price);
+                    if (sp) sn.sp500 = sp;
+                    if (vt) sn.vt = vt;
+                    if (fx) sn.usdthb = fx;
+                });
+                saveState();
+                recalculateAll(false);
+                addSyncLog(`อัปเดตดัชนีตลาดโลกสำเร็จ (S&P 500: ${fmt(state.benchmarks.sp500.price, 2)}, VT: ${fmt(state.benchmarks.vt.price, 2)}, USD/THB: ${fmt(state.benchmarks.usdthb.price, 2)}) จาก ${sourceLabel}`, 'ok');
+            }
+            return updatedAny;
+        }
+
+        async function fetchYahooViaProxy(symbol) {
+            const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d`;
+            const proxies = [
+                u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+                u => `https://corsproxy.io/?${encodeURIComponent(u)}`
+            ];
+            for (const build of proxies) {
+                try {
+                    const res = await fetchWithTimeout(build(yUrl), 8000);
+                    if (!res.ok) continue;
+                    const json = await res.json();
+                    const result = json && json.chart && json.chart.result && json.chart.result[0];
+                    if (!result) continue;
+                    const meta = result.meta || {};
+                    const ts = result.timestamp || [];
+                    const closes = (result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close) || [];
+                    const history = {};
+                    let lastDate = '';
+                    for (let i = 0; i < ts.length; i++) {
+                        if (closes[i] !== null && closes[i] !== undefined) {
+                            const dStr = new Date(ts[i] * 1000).toISOString().slice(0, 10);
+                            history[dStr] = Number(closes[i].toFixed(4));
+                            lastDate = dStr;
+                        }
+                    }
+                    const price = Number((meta.regularMarketPrice || history[lastDate] || 0).toFixed(4));
+                    const prevClose = Number((meta.chartPreviousClose || meta.previousClose || price).toFixed(4));
+                    const changePct = prevClose > 0 ? Number((((price - prevClose) / prevClose) * 100).toFixed(2)) : 0;
+                    if (price > 0) return { price, prevClose, changePct, date: lastDate, history };
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        async function syncBenchmarksFallback() {
+            addSyncLog('กำลังดึงดัชนี S&P 500, VT และ USD/THB ผ่าน CORS Proxy...', 'info');
+            const [sp500, vt, usdthb] = await Promise.all([
+                fetchYahooViaProxy('^GSPC'),
+                fetchYahooViaProxy('VT'),
+                fetchYahooViaProxy('USDTHB=X')
+            ]);
+            const ok = applyBenchmarksPayload({ sp500, vt, usdthb }, 'Yahoo Finance (Proxy)');
+            if (!ok) {
+                addSyncLog('ไม่สามารถดึงดัชนีผ่าน Proxy ได้ แนะนำอัปเดต Code.gs ใน Google Apps Script', 'warn');
+            }
+            return ok;
+        }
+
         async function syncNavAuto() {
             const btn = document.getElementById('btn-sync-nav');
             const icon = document.getElementById('sync-btn-icon');
@@ -1919,7 +2153,10 @@
             icon.classList.add('animate-spin-smooth');
             txt.textContent = 'กำลังซิงก์...';
 
-            addSyncLog('เริ่มต้นการซิงก์ราคา NAV จากเว็บ กบข....', 'info');
+            addSyncLog('เริ่มต้นการซิงก์ราคา NAV กบข. และดัชนีตลาดโลก...', 'info');
+
+            let navSynced = false;
+            let bmSynced = false;
 
             try {
                 // Channel 1: Google Apps Script Endpoint
@@ -1927,7 +2164,7 @@
                 if (gasUrl) {
                     addSyncLog('กำลังเชื่อมต่อ Google Apps Script API...', 'info');
                     try {
-                        const res = await fetchWithTimeout(gasUrl, 8000);
+                        const res = await fetchWithTimeout(gasUrl, 10000);
                         if (res.ok) {
                             const rawText = await res.text();
                             let parsedJson = null;
@@ -1936,69 +2173,78 @@
                                 const extracted = extractNavPayloadFromJson(parsedJson);
                                 if (Object.keys(extracted.plans).length > 0) {
                                     const count = applyParsedNavsToPortfolio(extracted.plans, extracted.date, 'Google Apps Script');
-                                    if (count > 0) return;
-                                    addSyncLog('Apps Script ส่งข้อมูลสำเร็จ แต่ไม่พบชื่อแผนที่ตรงกับพอร์ตปัจจุบัน', 'warn');
+                                    if (count > 0) navSynced = true;
+                                }
+                                if (parsedJson.benchmarks) {
+                                    bmSynced = applyBenchmarksPayload(parsedJson.benchmarks, 'Google Apps Script');
                                 }
                             } else {
                                 const htmlParsed = parseGpfNavContent(rawText);
                                 if (Object.keys(htmlParsed.plans).length > 0) {
                                     const count = applyParsedNavsToPortfolio(htmlParsed.plans, htmlParsed.date, 'Google Apps Script');
-                                    if (count > 0) return;
+                                    if (count > 0) navSynced = true;
                                 }
                             }
                         } else {
                             addSyncLog(`Apps Script ตอบกลับ HTTP ${res.status}`, 'err');
                         }
                     } catch (err) {
-                        addSyncLog(`Apps Script ล้มเหลว: ${err.name === 'AbortError' ? 'Timeout 8s' : err.message}`, 'err');
+                        addSyncLog(`Apps Script ล้มเหลว: ${err.name === 'AbortError' ? 'Timeout' : err.message}`, 'err');
                     }
                 }
 
-                // Channel 2: CORS Proxy Chain Fallback
-                const targetUrls = [
-                    'https://www.gpf.or.th/thai2019/About/member-fund-unit.php',
-                    'https://www.gpf.or.th/thai2019/index/index.php'
-                ];
-                const proxies = [
-                    { name: 'AllOrigins', build: u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` },
-                    { name: 'CorsProxy.io', build: u => `https://corsproxy.io/?${encodeURIComponent(u)}` },
-                    { name: 'CodeTabs', build: u => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}` }
-                ];
+                // Channel 2: CORS Proxy Chain Fallback for GPF NAV
+                if (!navSynced) {
+                    const targetUrls = [
+                        'https://www.gpf.or.th/thai2019/About/member-fund-unit.php',
+                        'https://www.gpf.or.th/thai2019/index/index.php'
+                    ];
+                    const proxies = [
+                        { name: 'AllOrigins', build: u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` },
+                        { name: 'CorsProxy.io', build: u => `https://corsproxy.io/?${encodeURIComponent(u)}` },
+                        { name: 'CodeTabs', build: u => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}` }
+                    ];
 
-                for (const target of targetUrls) {
-                    for (const proxy of proxies) {
-                        addSyncLog(`ลองดึงผ่าน ${proxy.name} → ${target.split('/').pop()}`, 'info');
-                        try {
-                            const res = await fetchWithTimeout(proxy.build(target), 8000);
-                            if (!res.ok) {
-                                addSyncLog(`${proxy.name} HTTP ${res.status}`, 'warn');
-                                continue;
+                    for (const target of targetUrls) {
+                        if (navSynced) break;
+                        for (const proxy of proxies) {
+                            addSyncLog(`ลองดึง NAV ผ่าน ${proxy.name} → ${target.split('/').pop()}`, 'info');
+                            try {
+                                const res = await fetchWithTimeout(proxy.build(target), 8000);
+                                if (!res.ok) continue;
+                                const html = await res.text();
+                                const parsed = parseGpfNavContent(html);
+                                if (Object.keys(parsed.plans).length > 0) {
+                                    const updated = applyParsedNavsToPortfolio(parsed.plans, parsed.date, `Proxy (${proxy.name})`);
+                                    if (updated > 0) { navSynced = true; break; }
+                                }
+                            } catch (err) {
+                                addSyncLog(`${proxy.name} ล้มเหลว`, 'err');
                             }
-                            const html = await res.text();
-                            const parsed = parseGpfNavContent(html);
-                            if (Object.keys(parsed.plans).length > 0) {
-                                const updated = applyParsedNavsToPortfolio(parsed.plans, parsed.date, `Proxy (${proxy.name})`);
-                                if (updated > 0) return;
-                            } else {
-                                addSyncLog(`${proxy.name} ไม่พบรูปแบบตัวเลข NAV 4 ตำแหน่ง`, 'warn');
-                            }
-                        } catch (err) {
-                            addSyncLog(`${proxy.name} ล้มเหลว (${err.name === 'AbortError' ? 'Timeout 8s' : err.message})`, 'err');
                         }
                     }
                 }
 
-                // Do NOT fabricate fake NAV values on failure
-                addSyncLog('ไม่สามารถดึง NAV อัตโนมัติได้ในขณะนี้ (คงราคาเดิมไว้ทั้งหมด)', 'err');
-                const banner = document.getElementById('gpf-sync-alert');
-                banner.classList.remove('hidden');
-                document.getElementById('gpf-sync-alert-title').textContent = 'ไม่สามารถเชื่อมต่อดึงราคา NAV อัตโนมัติได้ในขณะนี้';
-                document.getElementById('gpf-sync-alert-desc').textContent = 'ระบบคงราคา NAV เดิมของคุณไว้ (ไม่สุ่มตัวเลข) แนะนำให้วาง URL ของ Google Apps Script หรือใช้ Smart Bulk Paste ครับ';
-                showToast('ดึง NAV ไม่สำเร็จ (Proxy ถูกบล็อกหรือหมดเวลา) กด "ตั้งค่า Sync" เพื่อใช้ Apps Script หรือ Smart Paste', 'warning');
+                // Channel 3: Fallback Yahoo Finance Benchmarks if GAS didn't return them
+                if (!bmSynced) {
+                    bmSynced = await syncBenchmarksFallback();
+                    if (navSynced && !bmSynced && gasUrl) {
+                        showToast('ซิงก์ NAV สำเร็จ แต่ Apps Script เดิมยังไม่มีดัชนีตลาดโลก — อัปเดต Code.gs ใน "ตั้งค่า Sync" ได้เลยครับ', 'info');
+                    }
+                }
+
+                if (!navSynced && !bmSynced) {
+                    addSyncLog('ไม่สามารถดึงข้อมูลอัตโนมัติได้ในขณะนี้ (คงราคาเดิมไว้ทั้งหมด)', 'err');
+                    const banner = document.getElementById('gpf-sync-alert');
+                    banner.classList.remove('hidden');
+                    document.getElementById('gpf-sync-alert-title').textContent = 'ไม่สามารถเชื่อมต่อดึงราคา NAV และดัชนีอัตโนมัติได้ในขณะนี้';
+                    document.getElementById('gpf-sync-alert-desc').textContent = 'ระบบคงราคาเดิมของคุณไว้ แนะนำให้อัปเดตโค้ด Code.gs ใน Google Apps Script หรือใช้ Smart Bulk Paste ครับ';
+                    showToast('ดึงข้อมูลไม่สำเร็จ กด "ตั้งค่า Sync" เพื่อใช้ Google Apps Script หรือ Smart Paste', 'warning');
+                }
             } finally {
                 btn.disabled = false;
                 icon.classList.remove('animate-spin-smooth');
-                txt.textContent = 'ซิงก์ NAV อัตโนมัติ';
+                txt.textContent = 'ซิงก์ NAV & ดัชนีอัตโนมัติ';
             }
         }
 
@@ -2353,18 +2599,76 @@
             recalculateAll(false);
         }
 
+        function distributeTotalPrincipal() {
+            const totalPrincipal = parseFloat(document.getElementById('mygpf-total-cost-input').value);
+            if (isNaN(totalPrincipal) || totalPrincipal <= 0) {
+                showToast('กรุณากรอกยอดเงินต้นรวมจาก My GPF ที่มากกว่า 0 บาท', 'warning');
+                return;
+            }
+            const pf = computePortfolioMetrics();
+            const useTarget = pf.totalTargetPct > 0;
+
+            let allocated = 0;
+            state.portfolio.forEach((plan, idx) => {
+                if (idx === state.portfolio.length - 1) {
+                    plan.costAmount = Number(Math.max(0, totalPrincipal - allocated).toFixed(2));
+                } else {
+                    const ratio = useTarget
+                        ? (Number(plan.targetPct) || 0) / pf.totalTargetPct
+                        : (pf.totalValue > 0 ? ((Number(plan.units) || 0) * (Number(plan.nav) || 0)) / pf.totalValue : 1 / state.portfolio.length);
+                    const part = Number((totalPrincipal * ratio).toFixed(2));
+                    plan.costAmount = part;
+                    allocated += part;
+                }
+            });
+
+            saveState();
+            recalculateAll(true);
+            showToast(`กระจายเงินต้นรวม ${fmt(totalPrincipal, 2)} ฿ เข้าทั้ง ${state.portfolio.length} แผนเรียบร้อยแล้ว`);
+        }
+
+        function setChartViewMode(mode) {
+            state.chartView.mode = mode;
+            saveState();
+            recalculateAll(false);
+        }
+
+        function setChartCurrency(curr) {
+            state.chartView.currency = curr;
+            saveState();
+            recalculateAll(false);
+        }
+
         function recordTodaySnapshot() {
             const pf = computePortfolioMetrics();
             const today = new Date().toISOString().slice(0, 10);
+            const sp500 = findClosestHistoryPrice(state.benchmarks.sp500.history, today, state.benchmarks.sp500.price);
+            const vt = findClosestHistoryPrice(state.benchmarks.vt.history, today, state.benchmarks.vt.price);
+            const usdthb = findClosestHistoryPrice(state.benchmarks.usdthb.history, today, state.benchmarks.usdthb.price);
+
             state.snapshots.push({
                 id: 'sn_' + Date.now(),
                 date: today,
                 totalCost: Number(pf.totalCost.toFixed(2)),
-                totalValue: Number(pf.totalValue.toFixed(2))
+                totalValue: Number(pf.totalValue.toFixed(2)),
+                sp500,
+                vt,
+                usdthb
             });
             saveState();
             recalculateAll(false);
             showToast(`บันทึก Snapshot วันที่ ${today} มูลค่า ${fmt(pf.totalValue, 2)} ฿ เรียบร้อย`);
+        }
+
+        function updateSnapshotBenchmark(id, field, val) {
+            const sn = state.snapshots.find(s => s.id === id);
+            if (!sn) return;
+            const num = parseFloat(val);
+            if (!isNaN(num) && num > 0) {
+                sn[field] = num;
+                saveState();
+                renderGPFCharts(computePortfolioMetrics());
+            }
         }
 
         function deleteSnapshot(id) {
@@ -2379,7 +2683,7 @@
             tbody.innerHTML = '';
 
             if (state.snapshots.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">ยังไม่มีประวัติ Snapshot กดปุ่ม "บันทึก Snapshot วันนี้" เพื่อเริ่มเก็บสถิติ</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">ยังไม่มีประวัติ Snapshot กดปุ่ม "บันทึก Snapshot วันนี้" เพื่อเริ่มเก็บสถิติ</td></tr>`;
                 return;
             }
 
@@ -2392,11 +2696,23 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]';
                 tr.innerHTML = `
-                    <td class="py-2.5 px-4 font-num text-slate-700 dark:text-slate-300">${sn.date}</td>
-                    <td class="py-2.5 px-4 text-right font-num text-slate-500 dark:text-slate-400">${fmt(sn.totalCost, 2)}</td>
-                    <td class="py-2.5 px-4 text-right font-num font-bold text-slate-900 dark:text-white">${fmt(sn.totalValue, 2)}</td>
-                    <td class="py-2.5 px-4 text-right font-num font-semibold ${col}">${sign}${fmt(gain, 2)} (${sign}${fmt(pct, 2)}%)</td>
-                    <td class="py-2.5 px-4 text-center">
+                    <td class="py-2.5 px-4 font-num text-slate-700 dark:text-slate-300 whitespace-nowrap">${sn.date}</td>
+                    <td class="py-2.5 px-3 text-right font-num text-slate-500 dark:text-slate-400 whitespace-nowrap">${fmt(sn.totalCost, 2)}</td>
+                    <td class="py-2.5 px-3 text-right font-num font-bold text-slate-900 dark:text-white whitespace-nowrap">${fmt(sn.totalValue, 2)}</td>
+                    <td class="py-2.5 px-3 text-right font-num font-semibold ${col} whitespace-nowrap">${sign}${fmt(gain, 2)} <span class="text-[10px]">(${sign}${fmt(pct, 2)}%)</span></td>
+                    <td class="py-2.5 px-3 text-right">
+                        <input type="number" step="0.01" value="${sn.sp500 || ''}" placeholder="-" onchange="updateSnapshotBenchmark('${sn.id}', 'sp500', this.value)"
+                            class="w-20 font-num text-right rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-1.5 py-1 text-[11px] text-amber-600 dark:text-amber-400 focus:outline-none">
+                    </td>
+                    <td class="py-2.5 px-3 text-right">
+                        <input type="number" step="0.01" value="${sn.vt || ''}" placeholder="-" onchange="updateSnapshotBenchmark('${sn.id}', 'vt', this.value)"
+                            class="w-16 font-num text-right rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-1.5 py-1 text-[11px] text-violet-600 dark:text-violet-400 focus:outline-none">
+                    </td>
+                    <td class="py-2.5 px-3 text-right">
+                        <input type="number" step="0.01" value="${sn.usdthb || ''}" placeholder="-" onchange="updateSnapshotBenchmark('${sn.id}', 'usdthb', this.value)"
+                            class="w-16 font-num text-right rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 px-1.5 py-1 text-[11px] text-cyan-600 dark:text-cyan-400 focus:outline-none">
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
                         <button type="button" onclick="deleteSnapshot('${sn.id}')" class="text-slate-400 hover:text-rose-500 transition">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
@@ -2406,15 +2722,11 @@
             });
             lucide.createIcons();
         }
-
-        function getChartThemeColors() {
-            const isDark = state.theme === 'dark';
-            return {
-                text: isDark ? '#CBD5E1' : '#334155',
-                muted: isDark ? '#94A3B8' : '#64748B',
-                grid: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)',
-                cardBg: isDark ? '#111827' : '#FFFFFF'
-            };
+        function formatCompactBaht(v) {
+            const abs = Math.abs(v);
+            if (abs >= 1000000) return `${+(v / 1000000).toFixed(2)}M`;
+            if (abs >= 1000) return `${+(v / 1000).toFixed(1)}k`;
+            return String(Math.round(v));
         }
 
         function renderGPFCharts(pf) {
@@ -2454,58 +2766,247 @@
                 }
             });
 
-            // Chart 2: Total Cost vs Current Value & Snapshot History
+            // Update Benchmark Summary Strip & Toggle Buttons
+            const bm = state.benchmarks;
+            const mode = state.chartView.mode || 'pct';
+            const curr = state.chartView.currency || 'usd';
+
+            document.getElementById('bm-sp500-price').textContent = fmt(bm.sp500.price, 2);
+            const spChg = document.getElementById('bm-sp500-chg');
+            spChg.textContent = `${bm.sp500.changePct >= 0 ? '+' : ''}${fmt(bm.sp500.changePct, 2)}%`;
+            spChg.className = `font-num text-[10px] block ${bm.sp500.changePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`;
+
+            document.getElementById('bm-vt-price').textContent = fmt(bm.vt.price, 2);
+            const vtChg = document.getElementById('bm-vt-chg');
+            vtChg.textContent = `${bm.vt.changePct >= 0 ? '+' : ''}${fmt(bm.vt.changePct, 2)}%`;
+            vtChg.className = `font-num text-[10px] block ${bm.vt.changePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`;
+
+            document.getElementById('bm-usdthb-price').textContent = `${fmt(bm.usdthb.price, 2)} ฿/$`;
+            const bmTag = document.getElementById('bm-status-tag');
+            if (bm.sp500.isPlaceholder) {
+                bmTag.textContent = 'ค่าตั้งต้น (รอซิงก์)';
+                bmTag.className = 'text-[10px] text-amber-600 dark:text-amber-400 block truncate';
+            } else {
+                bmTag.textContent = `ณ ${bm.sp500.date}`;
+                bmTag.className = 'text-[10px] text-emerald-600 dark:text-emerald-400 block truncate';
+            }
+
+            // Style mode buttons
+            ['pct', 'sim', 'value'].forEach(m => {
+                const btn = document.getElementById(`btn-cmode-${m}`);
+                if (!btn) return;
+                btn.className = m === mode
+                    ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white shadow-sm transition'
+                    : 'px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 transition';
+            });
+
+            const currWrap = document.getElementById('currency-toggle-wrap');
+            if (currWrap) currWrap.style.opacity = mode === 'value' ? '0.45' : '1';
+            ['usd', 'thb'].forEach(c => {
+                const btn = document.getElementById(`btn-curr-${c}`);
+                if (!btn) return;
+                btn.className = c === curr
+                    ? 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-white dark:bg-cyan-600 text-slate-900 dark:text-white shadow-sm transition'
+                    : 'px-2.5 py-1 rounded-md text-[10px] font-medium text-slate-500 dark:text-slate-400 transition';
+            });
+
+            // Build timeline points (sorted snapshots + current)
+            const sortedSnaps = [...state.snapshots].sort((a, b) => a.date.localeCompare(b.date));
+            const points = [
+                ...sortedSnaps.map(s => ({
+                    label: s.date,
+                    cost: Number(s.totalCost) || 0,
+                    value: Number(s.totalValue) || 0,
+                    sp500: Number(s.sp500) || findClosestHistoryPrice(bm.sp500.history, s.date, bm.sp500.price),
+                    vt: Number(s.vt) || findClosestHistoryPrice(bm.vt.history, s.date, bm.vt.price),
+                    usdthb: Number(s.usdthb) || findClosestHistoryPrice(bm.usdthb.history, s.date, bm.usdthb.price)
+                })),
+                {
+                    label: 'ปัจจุบัน',
+                    cost: pf.totalCost,
+                    value: pf.totalValue,
+                    sp500: bm.sp500.price,
+                    vt: bm.vt.price,
+                    usdthb: bm.usdthb.price
+                }
+            ];
+
+            // Compute normalized series from point[0]
+            const p0 = points[0];
+            const fx0 = curr === 'thb' ? (p0.usdthb || 1) : 1;
+            const sp0 = (p0.sp500 || 1) * fx0;
+            const vt0 = (p0.vt || 1) * fx0;
+            const gpfRatio0 = (p0.cost > 0 && p0.value > 0) ? (p0.value / p0.cost) : null;
+            const baseVal0 = p0.value > 0 ? p0.value : (p0.cost > 0 ? p0.cost : 1);
+
+            const gpfPctArr = [];
+            const spPctArr = [];
+            const vtPctArr = [];
+            const spSimArr = [];
+            const vtSimArr = [];
+
+            points.forEach(pt => {
+                const fx = curr === 'thb' ? (pt.usdthb || fx0) : 1;
+                const spAdj = (pt.sp500 || p0.sp500 || 1) * fx;
+                const vtAdj = (pt.vt || p0.vt || 1) * fx;
+
+                let gPct = 0;
+                if (gpfRatio0 && pt.cost > 0) {
+                    gPct = (((pt.value / pt.cost) / gpfRatio0) - 1) * 100;
+                } else if (p0.value > 0) {
+                    gPct = ((pt.value / p0.value) - 1) * 100;
+                }
+
+                const sPct = ((spAdj / sp0) - 1) * 100;
+                const vPct = ((vtAdj / vt0) - 1) * 100;
+
+                gpfPctArr.push(Number(gPct.toFixed(2)));
+                spPctArr.push(Number(sPct.toFixed(2)));
+                vtPctArr.push(Number(vPct.toFixed(2)));
+
+                spSimArr.push(Number((baseVal0 * (1 + sPct / 100)).toFixed(2)));
+                vtSimArr.push(Number((baseVal0 * (1 + vPct / 100)).toFixed(2)));
+            });
+
+            // Alpha Spread (latest point)
+            const lastIdx = points.length - 1;
+            const alphaSp = gpfPctArr[lastIdx] - spPctArr[lastIdx];
+            const alphaVt = gpfPctArr[lastIdx] - vtPctArr[lastIdx];
+            const elAlphaSp = document.getElementById('bm-alpha-sp');
+            const elAlphaVt = document.getElementById('bm-alpha-vt');
+            elAlphaSp.textContent = `vs S&P: ${alphaSp >= 0 ? '+' : ''}${fmt(alphaSp, 2)}%`;
+            elAlphaSp.className = `font-num font-bold text-[11px] block ${alphaSp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`;
+            elAlphaVt.textContent = `vs VT: ${alphaVt >= 0 ? '+' : ''}${fmt(alphaVt, 2)}%`;
+            elAlphaVt.className = `font-num font-bold text-[11px] block ${alphaVt >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`;
+
+            // Chart 2: Benchmark & Snapshot Comparison Chart
             const histCtx = document.getElementById('chart-gpf-history').getContext('2d');
             if (chartInstances.gpfHistory) chartInstances.gpfHistory.destroy();
 
-            const hasSnapshots = state.snapshots.length > 0;
-            const points = [
-                ...state.snapshots.map(s => ({ label: s.date, cost: s.totalCost, value: s.totalValue })),
-                { label: 'ปัจจุบัน', cost: pf.totalCost, value: pf.totalValue }
-            ];
+            const currSuffix = curr === 'thb' ? ' (THB)' : ' (USD)';
+            let datasets = [];
+            let yTickFormatter = v => formatCompactBaht(v);
+            let tooltipFormatter = ctx => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.y, 2)} ฿`;
+
+            if (mode === 'pct') {
+                datasets = [
+                    {
+                        label: 'พอร์ต กบข. (%)',
+                        data: gpfPctArr,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                        borderWidth: 2.8,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.28
+                    },
+                    {
+                        label: `S&P 500${currSuffix}`,
+                        data: spPctArr,
+                        borderColor: '#f59e0b',
+                        borderWidth: 2.2,
+                        borderDash: [5, 4],
+                        pointRadius: 3,
+                        fill: false,
+                        tension: 0.28
+                    },
+                    {
+                        label: `หุ้นโลก VT${currSuffix}`,
+                        data: vtPctArr,
+                        borderColor: '#8b5cf6',
+                        borderWidth: 2.2,
+                        borderDash: [3, 3],
+                        pointRadius: 3,
+                        fill: false,
+                        tension: 0.28
+                    }
+                ];
+                yTickFormatter = v => `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%`;
+                tooltipFormatter = ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? '+' : ''}${fmt(ctx.parsed.y, 2)}%`;
+            } else if (mode === 'sim') {
+                datasets = [
+                    {
+                        label: 'พอร์ต กบข. จริง (฿)',
+                        data: points.map(p => p.value),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                        borderWidth: 2.8,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.28
+                    },
+                    {
+                        label: `จำลองลง S&P 500${currSuffix}`,
+                        data: spSimArr,
+                        borderColor: '#f59e0b',
+                        borderWidth: 2.2,
+                        borderDash: [5, 4],
+                        pointRadius: 3,
+                        fill: false,
+                        tension: 0.28
+                    },
+                    {
+                        label: `จำลองลง VT${currSuffix}`,
+                        data: vtSimArr,
+                        borderColor: '#8b5cf6',
+                        borderWidth: 2.2,
+                        borderDash: [3, 3],
+                        pointRadius: 3,
+                        fill: false,
+                        tension: 0.28
+                    }
+                ];
+            } else {
+                datasets = [
+                    {
+                        label: 'มูลค่าพอร์ต กบข. (฿)',
+                        data: points.map(p => p.value),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.16)',
+                        borderWidth: 2.5,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.28
+                    },
+                    {
+                        label: 'ต้นทุนรวม (฿)',
+                        data: points.map(p => p.cost),
+                        borderColor: '#06b6d4',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        fill: false,
+                        tension: 0.28
+                    }
+                ];
+            }
 
             chartInstances.gpfHistory = new Chart(histCtx, {
-                type: hasSnapshots ? 'line' : 'bar',
+                type: 'line',
                 data: {
                     labels: points.map(p => p.label),
-                    datasets: [
-                        {
-                            label: 'มูลค่าพอร์ต กบข. (฿)',
-                            data: points.map(p => p.value),
-                            borderColor: '#059669',
-                            backgroundColor: hasSnapshots ? 'rgba(5, 150, 105, 0.16)' : '#059669',
-                            borderWidth: 2.5,
-                            borderRadius: hasSnapshots ? 0 : 10,
-                            maxBarThickness: 54,
-                            pointRadius: 4,
-                            fill: hasSnapshots,
-                            tension: 0.3
-                        },
-                        {
-                            label: 'ต้นทุนรวม (฿)',
-                            data: points.map(p => p.cost),
-                            borderColor: '#06b6d4',
-                            backgroundColor: hasSnapshots ? 'transparent' : '#06b6d4',
-                            borderDash: hasSnapshots ? [5, 5] : [],
-                            borderWidth: 2,
-                            borderRadius: hasSnapshots ? 0 : 10,
-                            maxBarThickness: 54,
-                            pointRadius: 3,
-                            fill: false,
-                            tension: 0.3
-                        }
-                    ]
+                    datasets
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: { padding: { left: 8, right: 12, top: 8, bottom: 4 } },
                     plugins: {
-                        legend: { position: 'bottom', labels: { color: tc.text, font: { family: '"IBM Plex Sans Thai"', size: 11 }, usePointStyle: true } },
-                        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.y, 2)} ฿` } }
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: tc.text, font: { family: '"IBM Plex Sans Thai"', size: 11 }, usePointStyle: true, padding: 12 }
+                        },
+                        tooltip: { callbacks: { label: tooltipFormatter } }
                     },
                     scales: {
-                        x: { ticks: { color: tc.muted, font: { family: '"JetBrains Mono"', size: 10 } }, grid: { color: tc.grid } },
-                        y: { ticks: { color: tc.muted, font: { family: '"JetBrains Mono"', size: 10 }, callback: v => fmt(v) }, grid: { color: tc.grid } }
+                        x: {
+                            ticks: { color: tc.muted, font: { family: '"JetBrains Mono"', size: 10 }, maxRotation: 0, autoSkip: true },
+                            grid: { color: tc.grid }
+                        },
+                        y: {
+                            ticks: { color: tc.muted, font: { family: '"JetBrains Mono"', size: 10 }, padding: 6, callback: yTickFormatter },
+                            grid: { color: tc.grid }
+                        }
                     }
                 }
             });
