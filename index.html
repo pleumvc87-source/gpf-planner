@@ -4,6 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GPF Wealth & OCSC Career Terminal | ระบบติดตามพอร์ต กบข. เงินเดือน ก.พ. & แผนเกษียณ ม.63</title>
+    <script>
+function getChartThemeColors() {
+  const isDark = document.documentElement.classList.contains('dark');
+  return {
+    isDark,
+    text: isDark ? '#CBD5E1' : '#334155',
+    textColor: isDark ? '#CBD5E1' : '#334155',
+    muted: isDark ? '#94A3B8' : '#64748B',
+    tick: isDark ? '#94A3B8' : '#64748B',
+    ticks: isDark ? '#94A3B8' : '#64748B',
+    tickColor: isDark ? '#94A3B8' : '#64748B',
+    legend: isDark ? '#E2E8F0' : '#1E293B',
+    legendColor: isDark ? '#E2E8F0' : '#1E293B',
+    grid: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)',
+    gridColor: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)',
+    border: isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(15, 23, 42, 0.12)',
+    tooltipBg: isDark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.96)',
+    tooltipTitle: isDark ? '#F8FAFC' : '#0F172A',
+    tooltipBody: isDark ? '#CBD5E1' : '#334155',
+    tooltipText: isDark ? '#F8FAFC' : '#0F172A',
+    tooltipBorder: isDark ? 'rgba(148, 163, 184, 0.25)' : 'rgba(15, 23, 42, 0.12)',
+    bg: isDark ? '#0F172A' : '#FFFFFF',
+    surface: isDark ? '#111827' : '#F8FAFC'
+  };
+}
+</script>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
